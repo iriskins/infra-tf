@@ -1,39 +1,60 @@
-variable "vpc_cidr_block" {
+############################################################
+# VPC
+############################################################
+variable "cidr" {
   type = string
   description = "Primary CIDR block for the VPC"
-  nullable = false
+  default = "10.0.0.0/16"
 }
 
-variable "vpc_cidr_blocks" {
+variable "secondary_cidr" {
   type = list(string)
-  description = "list of additional vpc cidr blocks to associate with the VPC"
+  description = "List of additional vpc cidr blocks to associate with the VPC"
   default = []
 }
 
-variable "vpc_name" {
+variable "name" {
   type = string
   description = "VPC name"
-  default = "default"
+  default = ""
 }
 
-variable "vpc_enable_dns" {
+variable "instance_tenancy" {
+  description = "A tenancy option for instances launched into the VPC"
+  type        = string
+  default     = "default"
+}
+
+variable "enable_dns_support" {
   type = bool
-  description = "attribute determines whether DNS resolution through the Amazon DNS server is supported for the VPC."
+  description = "Attribute determines whether DNS resolution through the Amazon DNS server is supported for the VPC."
   default = true
 }
 
-variable "vpc_enable_dns_hostnames" {
+variable "enable_dns_hostnames" {
   type = bool
-  description = "attribute determines whether instances launched in the VPC receive public DNS hostnames that correspond to their public IP addresses."
+  description = "Attribute determines whether instances launched in the VPC receive public DNS hostnames that correspond to their public IP addresses."
   default = false
 }
 
-variable "vpc_dhcp_options" {
+############################################################
+# DHCP Options
+############################################################
+variable "dhcp_options" {
   type = list(object({
     name  = string
-    domain_name = string
-    domain_name_servers = list(string)
+    domain_name = optional(string)
+    domain_name_servers = optional(list(string), ["AmazonProvidedDNS"])
   }))
-  description = "list of dhcp options objects"
+  description = "The list of dhcp options"
+  default = []
+}
+
+############################################################
+# Subnets
+############################################################
+variable "subnets" {
+  type =  list(string)
+  description = "cidr block for aws subnet"
   default = []
 }

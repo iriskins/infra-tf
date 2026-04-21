@@ -9,7 +9,6 @@ output "cidr_block" {
 }
 
 output "vpc_name" {
-  value       = var.vpc_name
+  value       = var.name
   description = "The name of the VPC"
 }
-

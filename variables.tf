@@ -1,16 +1,17 @@
 variable "vpcs" {
-  description = "List of VPC configurations"
+  description = "List of VPC"
 
   type  = list(object({
-    vpc_name  = string
-    vpc_cidr_block =  string
-    vpc_cidr_blocks = optional(list(string), [])
-    vpc_enable_dns  = optional(bool, true)
-    vpc_enable_dns_hostnames  = optional(bool, false)
-    vpc_dhcp_options  = list(object({
+    name  = string
+    cidr =  optional(string, "")
+    secondary_cidr = optional(list(string), [])
+    enable_dns_support  = optional(bool, true)
+    enable_dns_hostnames  = optional(bool, false)
+    dhcp_options  = list(object({
       name  = string
-      domain_name = optional(string)
-      domain_name_servers = optional(list(string),[])
+      domain_name = optional(string, "")
+      domain_name_servers = optional(list(string), [])
     }))
+    subnets = optional(list(string), [])
   }))
 }
