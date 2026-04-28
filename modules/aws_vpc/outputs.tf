@@ -12,3 +12,8 @@ output "vpc_name" {
   value       = var.name
   description = "The name of the VPC"
 }
+
+output "subnets" {
+  value = module.subnet.subnets
+  description = "List of subnets with id, name, and cidr"
+}
